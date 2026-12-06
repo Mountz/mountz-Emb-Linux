@@ -46,7 +46,7 @@
   </project>
 
   <project remote="github-ssh"
-           revision="5ee647973192a4d8de0611a09fcb7731b00c8d58"
+           revision="fb64985771a69cf4725aa60a52bbf1c6625b1d5e"
            upstream="refs/heads/135-kirkstone-qt6-qualification"
            name="Mountz/meta-argus-apps.git"
            path="sources/meta-argus-apps"/>
