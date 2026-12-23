@@ -1,50 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
 
-  <default sync-j="4" revision="kirkstone"/>
+  <!-- Variscite mx8mp-yocto-wrynose-6.18.20_2.0.0-v1.1, manifest commit 8cc1148922a24f1f03e8a62a17915b08b5a75281. -->
+  <default revision="wrynose" sync-j="4"/>
 
-  <remote fetch="https://github.com/yoctoproject"    name="yocto-gh"/>
-  <remote fetch="https://github.com/Freescale"       name="freescale"/>
-  <remote fetch="https://git.openembedded.org"       name="oe"/>
-  <remote fetch="https://git.yoctoproject.org"       name="yocto-git"/>
-  <remote fetch="https://github.com/meta-qt5"        name="QT5"/>
-  <remote fetch="https://github.com/sbabic"          name="sbabic"/>
-  <remote fetch="https://github.com/OSSystems"       name="OSSystems"/>
-  <remote fetch="https://github.com/kraj"            name="clang"/>
-  <remote fetch="https://github.com/varigit"         name="variscite"/>
-  <remote fetch="https://github.com/avnet-embedded"  name="meta-virt-gh"/>
-  <remote fetch="ssh://git@github.com/"              name="github-ssh"/>
+  <remote name="yp"          fetch="https://git.yoctoproject.org"/>
+  <remote name="oe"          fetch="https://github.com/openembedded"/>
+  <remote name="kraj"        fetch="https://github.com/kraj"/>
 
-  <project remote="yocto-gh"  revision="6505459809380ddcf152a09343e4dc55038de332" upstream="kirkstone"        name="poky"                    path="sources/poky"/>
-  <project remote="freescale" revision="d9f77788e1902a7d999958575a955e701c1c1b61" upstream="kirkstone"        name="meta-freescale"          path="sources/meta-freescale"/>
-  <!-- Includes meta-oe and meta-webserver as sublayers. -->
-  <project remote="oe"        revision="82c75b466e55d7dca7a2364986ecb704cf63d141" upstream="kirkstone"        name="meta-openembedded"       path="sources/meta-openembedded"/>
-  <project remote="oe"        revision="f02882e2aa9279ca7becca8d0cedbffe88b5a253" upstream="kirkstone"        name="meta-python2"            path="sources/meta-python2"/>
-  <project remote="yocto-git" revision="783826eceb1b09496099f00a008062c0f9f4ee4e" upstream="kirkstone"        name="meta-cloud-services"     path="sources/meta-cloud-services"/>
+  <remote name="community"   fetch="https://github.com/Freescale"/>
+  <remote name="ossystems"   fetch="https://github.com/OSSystems"/>
+  <remote name="qt"          fetch="https://github.com/YoeDistro"/>
+  <remote name="timesys"     fetch="https://github.com/TimesysGit"/>
 
-  <project remote="variscite" revision="0fd2cb428a54925f74b21a340274249781f53efa"                             name="variscite-bsp-base"      path="sources/base">
-    <linkfile dest="README" src="README"/>
-    <linkfile dest="setup-environment" src="setup-environment"/>
+  <remote name="imx"         fetch="https://github.com/nxp-imx"/>
+  <remote name="imx-support" fetch="https://github.com/nxp-imx-support"/>
+
+  <remote name="sbabic"      fetch="https://github.com/sbabic"/>
+  <remote name="mender"      fetch="https://github.com/mendersoftware"/>
+  <remote name="variscite"   fetch="https://github.com/varigit"/>
+  <remote name="github-ssh" fetch="ssh://git@github.com/"/>
+
+  <project name="bitbake"                    remote="oe"            path="sources/bitbake"                    revision="fae9db3168dbff1b8c76fe9c6726a9687ff97514" upstream="2.18"/>
+  <project name="openembedded-core"          remote="oe"            path="sources/openembedded-core"          revision="f66b182e2ff431b624dfc3a506d25dc8f1fc6db2" upstream="wrynose"/>
+  <project name="meta-yocto"                 remote="yp"            path="sources/meta-yocto"                 revision="824795b885b25e074a2880fbcd54e1a6c875d47d" upstream="wrynose"/>
+  <project name="meta-openembedded"          remote="oe"            path="sources/meta-openembedded"          revision="af8b6d6b2f0b11595b0a0d5b82efa3129d52a628" upstream="wrynose"/>
+  <project name="meta-clang"                 remote="kraj"          path="sources/meta-clang"                 revision="ef0d22f21910a0c30c967eeb17d8f209806e2d81" upstream="wrynose"/>
+
+  <project name="meta-freescale"             remote="community"     path="sources/meta-freescale"             revision="fe38e65a09ccddf921a2ece98ac7af7b12df5183" upstream="wrynose"/>
+  <project name="meta-freescale-3rdparty"    remote="community"     path="sources/meta-freescale-3rdparty"    revision="26d8b36a72acf1458a2520e4e9f4d654a4ba77e4" upstream="wrynose"/>
+  <project name="meta-freescale-distro"      remote="community"     path="sources/meta-freescale-distro"      revision="4464f38b4aa618b5942f5e35dd25cff590f410a6" upstream="wrynose"/>
+  <project name="meta-freescale-ml"          remote="community"     path="sources/meta-freescale-ml"          revision="1330790bc6cdd3808260a16383d928e05a0e0eeb" upstream="wrynose"/>
+
+  <project name="meta-arm"                   remote="yp"            path="sources/meta-arm"                   revision="4112fda50b814ad6e3cfaefe5cad78a83114599a" upstream="master"/>
+  <project name="meta-qt6"                   remote="qt"            path="sources/meta-qt6"                   revision="3cd8b59a1303b3c079f5345c6b2555d1037925f6" upstream="6.11.0"/>
+  <project name="meta-browser"               remote="ossystems"     path="sources/meta-browser"               revision="407e3ac990f5ed466cb76e5002f918860503799c" upstream="wrynose"/>
+  <project name="meta-security"              remote="yp"            path="sources/meta-security"              revision="c0d1d6200e7a84c39fb940cb1f22aad4b0b3d808" upstream="wrynose"/>
+  <project name="meta-timesys"               remote="timesys"       path="sources/meta-timesys"               revision="240d59556180ff72efbfd105393abdee544f7282" upstream="master"/>
+  <project name="meta-virtualization"        remote="yp"            path="sources/meta-virtualization"        revision="022f4356d4a9b389f51472d40a9330aa59f6bb9a" upstream="master"/>
+
+  <project name="meta-imx" remote="imx" path="sources/meta-imx" revision="7163fab7d8923da56d5cf8a29c05ae4edab3ac2f" upstream="refs/tags/rel_imx_6.18.20_2.0.0">
+     <linkfile src="tools/imx-setup-release.sh" dest="imx-setup-release.sh"/>
+     <linkfile src="README.md" dest="README-IMXBSP"/>
   </project>
+  <project name="meta-nxp-connectivity" remote="imx" path="sources/meta-nxp-connectivity" revision="6760101ea4fabc52bcd171c7f0b3507d17245cab" upstream="refs/tags/rel_imx_6.18.20_2.0.0"/>
+  <project name="meta-nxp-demo-experience" remote="imx-support" path="sources/meta-nxp-demo-experience" revision="ca3288a7a4c59cbc53e05c4f486513e521f4f74a" upstream="refs/tags/rel_imx_6.18.20_2.0.0"/>
 
-  <project remote="OSSystems" revision="e232c2e21b96dc092d9af8bea4b3a528e7a46dd6"                             name="meta-browser"            path="sources/meta-browser"/>
-  <project remote="clang"     revision="c728c3f9168c8a4ed05163a51dd48ca1ad8ac21d" upstream="kirkstone"        name="meta-clang"              path="sources/meta-clang"/>
-  <project remote="freescale" revision="f6fa0fd8783ce69d07feaad0b7ca6759b5a4d5d6" upstream="kirkstone"        name="meta-freescale-3rdparty" path="sources/meta-freescale-3rdparty"/>
-  <project remote="freescale" revision="d5bbb487b2816dfc74984a78b67f7361ce404253" upstream="kirkstone"        name="meta-freescale-distro"   path="sources/meta-freescale-distro"/>
-  <project remote="freescale" revision="e86f4ac6ed3c18c1ed3dd76824fda4dd0e8c4f8d" upstream="kirkstone"        name="meta-freescale-ml"       path="sources/meta-freescale-ml"/>
-  <project remote="freescale" revision="7c9ad5c4d9e76e261ddf63fb7bc87fc244f55a38" upstream="kirkstone"        name="Documentation"           path="sources/Documentation"/>
-
-  <project remote="QT5"       revision="aec1934cb2708236c033f2d205d5c3fbbebf7555" upstream="kirkstone"        name="meta-qt5"                path="sources/meta-qt5"/>
-  <project remote="sbabic"    revision="91de63c006e886eba8d9c263c9aa55d4c7632072" upstream="kirkstone"        name="meta-swupdate"           path="sources/meta-swupdate"/>
-  <project remote="meta-virt-gh" revision="92b6abcdfb6f12c4931247f0f29aaf5331984525" upstream="kirkstone"     name="meta-virtualization"     path="sources/meta-virtualization"/>
-  <project remote="variscite" revision="aee9a7a30d133861b21bdab441d0c91828f6f690" upstream="kirkstone"        name="meta-variscite-hab"      path="sources/meta-variscite-hab"/>
-  <project remote="variscite" revision="be61c75c2215da57ed7b898a64df586a86d856af" upstream="kirkstone-var02"  name="meta-variscite-bsp"      path="sources/meta-variscite-bsp"/>
-  <project remote="variscite" revision="a75740e432fa1dbcac0d795f5324e591477bd87a" upstream="kirkstone"        name="meta-variscite-sdk"      path="sources/meta-variscite-sdk">
-    <linkfile src="scripts/var-setup-release.sh" dest="var-setup-release.sh"/>
+  <project name="meta-swupdate"              remote="sbabic"        path="sources/meta-swupdate"              revision="c0658455606b3a37d85d7cf03703d8b8d2ead667" upstream="wrynose"/>
+  <project name="meta-mender"                remote="mender"        path="sources/meta-mender"                revision="acc45e431e1aa6360a78c182a8c2578bd43af990" upstream="wrynose"/>
+  <project name="meta-variscite-bsp-common"  remote="variscite"     path="sources/meta-variscite-bsp-common"  revision="233fda88218170ad059f085c89c3620b686dafed" upstream="wrynose_var01"/>
+  <project name="meta-variscite-hab"         remote="variscite"     path="sources/meta-variscite-hab"         revision="84c982942b4e41755cd93f1c34c33498c8e7a2d9" upstream="wrynose_var01"/>
+  <project name="meta-variscite-sdk-common"  remote="variscite"     path="sources/meta-variscite-sdk-common"  revision="69cf053f7c427b151cd0e5e86b91b73e1dacc270" upstream="wrynose_var01"/>
+  <project name="meta-variscite-bsp-imx"     remote="variscite"     path="sources/meta-variscite-bsp-imx"     revision="6ce82b3f4864de0d5d998b5b2aa7a9b5a959f531" upstream="wrynose_6.18.20_2.0.0_var01"/>
+  <project name="meta-variscite-sdk-imx"     remote="variscite"     path="sources/meta-variscite-sdk-imx"     revision="8a274a93f7fee0fef2ae77339848222a10dc89f6" upstream="wrynose_6.18.20_2.0.0_var01">
+    <linkfile src="scripts/var-setup-release.sh"   dest="var-setup-release.sh"/>
   </project>
+  <project name="variscite-bsp-base"         remote="variscite"     path="sources/base"                       revision="11467a97e4896f7c6f901be06c061093614603b5" upstream="wrynose_var01">
+    <linkfile src="setup-environment"              dest="setup-environment"/>
+    <linkfile src="README"                         dest="README"/>
+    <linkfile src="scripts/var-start-container.sh" dest="var-start-container.sh"/>
+  </project>
+  <project name="var-host-docker-containers" remote="variscite"     path="sources/var-host-docker-containers" revision="ffaea38c5e3b39151c5e89b043016168144c7d91" upstream="master"/>
 
   <project remote="github-ssh"
-           revision="862296259740c6081322a42a151016a574aec37e"
+           revision="0482ef7d9bb16c356b833d1e37bc60aa8b11c87c"
+           upstream="refs/heads/feature/wrynose-bsp"
            name="Mountz/meta-argus-apps.git"
            path="sources/meta-argus-apps"/>
 
