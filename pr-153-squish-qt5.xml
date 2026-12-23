@@ -44,7 +44,7 @@
   </project>
 
   <project remote="github-ssh"
-           revision="d775064498673697dc0d64d30ebd22b94597ae3f"
+           revision="5ebff79c36441b258945bec887bbd3dc59626d23"
            upstream="refs/heads/issue/152-squish-9.3.1-qt5"
            name="Mountz/meta-argus-apps.git"
            path="sources/meta-argus-apps"/>
