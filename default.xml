@@ -63,7 +63,7 @@
   <project name="var-host-docker-containers" remote="variscite"     path="sources/var-host-docker-containers" revision="ffaea38c5e3b39151c5e89b043016168144c7d91" upstream="master"/>
 
   <project remote="github-ssh"
-           revision="0482ef7d9bb16c356b833d1e37bc60aa8b11c87c"
+           revision="95fba8e4b1fd34bcf23534005241bdf30ce13460"
            upstream="refs/heads/feature/wrynose-bsp"
            name="Mountz/meta-argus-apps.git"
            path="sources/meta-argus-apps"/>
