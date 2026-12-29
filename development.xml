@@ -44,7 +44,7 @@
   </project>
 
   <project remote="github-ssh"
-           revision="09b0a7f3997fd5e91c868711a71bfcba5d318551"
+           revision="8418faf6c3e5b6b0d592da4f552a457b5c8e0e17"
            name="Mountz/meta-argus-apps.git"
            path="sources/meta-argus-apps"/>
 
